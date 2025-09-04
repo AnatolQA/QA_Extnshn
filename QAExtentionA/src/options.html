@@ -1,0 +1,27 @@
+<!-- src/options.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Настройки расширения</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="options.js"></script>
+</head>
+<body>
+<h1>Настройки расширения</h1>
+<h2>Настройки Zoho</h2>
+<label>Client ID: <input id="zohoClientId"></label><br>
+<label>Client Secret: <input id="zohoClientSecret"></label><br>
+<label>Redirect URI: <input id="zohoRedirectUri"></label><br>
+<label>Project ID: <input id="zohoProjectId"></label><br>
+<label>Portal Name: <input id="zohoPortalName"></label><br>
+<button id="saveZoho">Сохранить Zoho</button>
+
+<h2>Настройки Google</h2>
+<label>API Key: <input id="googleApiKey"></label><br>
+<label>Client ID: <input id="googleClientId"></label><br>
+<button id="saveGoogle">Сохранить Google</button>
+
+<div id="status"></div>
+</body>
+</html>
