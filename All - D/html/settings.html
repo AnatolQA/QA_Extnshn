@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="Extension Settings">Extension Settings</title>
+  <link rel="stylesheet" href="styles/settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <div class="settings-header">
+      <h1>⚙️ <span data-i18n="Settings">Settings</span></h1>
+      <button id="closeSettings" class="close-btn">✕</button>
+    </div>
+
+    <div class="settings-content">
+      <div class="setting-group">
+        <h3>🔗 <span data-i18n="Links">Links</span></h3>
+        <div class="setting-item">
+          <label for="stagingUrl" data-i18n="Staging URL:">Staging URL:</label>
+          <input type="url" id="stagingUrl" placeholder="https://staging.example.com">
+        </div>
+        <div class="setting-item">
+          <label for="productionUrl" data-i18n="Production URL:">Production URL:</label>
+          <input type="url" id="productionUrl" placeholder="https://example.com">
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>📧 Email</h3>
+        <div class="setting-item">
+          <label for="emailDomain" data-i18n="Default domain:">Default domain:</label>
+          <input type="text" id="emailDomain" placeholder="example.com">
+        </div>
+        <div class="setting-item">
+          <label for="emailSuffix" data-i18n="Email suffix (2 letters):">Email suffix (2 letters):</label>
+          <input type="text" id="emailSuffix" placeholder="de" maxlength="2" pattern="[a-zA-Z]{2}">
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="autoSaveEmails">
+            <span data-i18n="Auto-save generated emails">Auto-save generated emails</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>🎨 <span data-i18n="Interface">Interface</span></h3>
+        <div class="setting-item">
+          <label for="language" data-i18n="Language">Language:</label>
+          <select id="language">
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="darkTheme">
+            <span data-i18n="Dark Theme">Dark Theme</span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="showNotifications">
+            <span data-i18n="Show notifications">Show notifications</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>🔧 <span data-i18n="Tools">Tools</span></h3>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="enablePixelPerfect">
+            <span data-i18n="Enable Pixel Perfect">Enable Pixel Perfect</span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="enableRuler">
+            <span data-i18n="Enable Ruler (beta)">Enable Ruler (beta)</span>
+          </label>
+        </div>
+        <div class="setting-item">
+          <label>
+            <input type="checkbox" id="enableFakeFiller">
+            <span data-i18n="Enable Fake Filler">Enable Fake Filler</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-footer">
+      <div class="version-info">
+        <span data-i18n="Version">Version</span> <span id="extensionVersion">1.2.0</span>
+      </div>
+      <div class="settings-actions">
+        <button id="resetSettings" class="btn-secondary" data-i18n="Reset">Reset</button>
+        <button id="saveSettings" class="btn-primary" data-i18n="Save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/version.js"></script>
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/notification.js"></script>
+  <script src="scripts/settings.js"></script>
+</body>
+</html>

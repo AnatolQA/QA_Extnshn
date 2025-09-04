@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "My extension",
+  "version": "1.0",
+  "description": "Simple Chrome Extension",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Control Panel</title>
+    <script src="popup.js" defer></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2a0134, #6d1b7b);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 600px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .service-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .main-button {
+            flex: 1;
+        }
+
+        .speed-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 220px;
+        }
+
+        button {
+            background: linear-gradient(90deg, #ff007f, #ff4da6);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease, background 0.3s ease;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #ff4da6, #ff007f);
+            transform: scale(1.05);
+        }
+
+        button:active {
+            background: linear-gradient(90deg, #7c6eff, #ff4dff);
+            transform: scale(0.95);
+        }
+
+        .loading {
+            background: linear-gradient(90deg, #7c6eff, #ff4dff);
+            color: white;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        button.loading:hover {
+            background: linear-gradient(90deg, #7c6eff, #ff4dff);
+        }
+
+        button.success {
+            background: linear-gradient(90deg, #32CD32, #228B22);
+            color: white;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        button.success:hover {
+            background: linear-gradient(90deg, #228B22, #32CD32);
+        }
+
+        button.active {
+            background: linear-gradient(90deg, #7c6eff, #ff4dff);
+            color: white;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        /* Стили для кнопок Page Speed */
+        button[id$="_PAGE_SPEED_DESKTOP"],
+        button[id$="_PAGE_SPEED_MOBILE"] {
+            background: linear-gradient(90deg, #77dd77, #93e9be);
+            color: black;
+            font-size: 10px;
+            padding: 8px;
+            height: 100%;
+            width: 100%;
+        }
+
+        button[id$="_PAGE_SPEED_DESKTOP"]:hover,
+        button[id$="_PAGE_SPEED_MOBILE"]:hover {
+            background: linear-gradient(90deg, #93e9be, #77dd77);
+        }
+
+        button[id$="_PAGE_SPEED_DESKTOP"]:active,
+        button[id$="_PAGE_SPEED_MOBILE"]:active {
+            background: linear-gradient(90deg, #5cb85c, #77dd77);
+        }
+
+        button[id$="_PAGE_SPEED_DESKTOP"].loading,
+        button[id$="_PAGE_SPEED_MOBILE"].loading {
+            background: linear-gradient(90deg, #5cb85c, #77dd77);
+            color: white;
+        }
+
+        /* Специфичные стили для других кнопок */
+        button#Dezyred {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e);
+        }
+
+        button#Unzip {
+            background: linear-gradient(90deg, #ffd700, #ffcc00);
+            color: black;
+        }
+
+        button#VRP_D,
+        button#VRP_T,
+        button#VRP_M {
+            background: linear-gradient(90deg, #1e90ff, #4169e1);
+        }
+
+        /* Стили для кнопок Dezyred Page Speed */
+        button[id="DEZYRED_PAGE_SPEED_DESKTOP"],
+        button[id="DEZYRED_PAGE_SPEED_MOBILE"] {
+            background: linear-gradient(90deg, #ffb347, #ffcc33);
+            color: black;
+        }
+
+        /* Стили для кнопок Unzip Page Speed */
+        button[id="UNZIP_PAGE_SPEED_DESKTOP"],
+        button[id="UNZIP_PAGE_SPEED_MOBILE"] {
+            background: linear-gradient(90deg, #ffdf00, #ffef4f);
+            color: black;
+        }
+
+        /* Стили для кнопок VRP Page Speed */
+        button[id="VRP_PAGE_SPEED_DESKTOP"],
+        button[id="VRP_PAGE_SPEED_MOBILE"] {
+            background: linear-gradient(90deg, #1e90ff, #6495ed);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>Autotest control</h1>
+    </div>
+    <div class="button-container">
+        <div class="column">
+            <!-- VRC -->
+            <div class="service-row">
+                <button id="VRC" class="main-button">VRC</button>
+                <div class="speed-buttons">
+                    <button id="VRC_PAGE_SPEED_DESKTOP">VRC PAGE SPEED DESKTOP</button>
+                    <button id="VRC_PAGE_SPEED_MOBILE">VRC PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- VRBS -->
+            <div class="service-row">
+                <button id="VRBS" class="main-button">VRBS</button>
+                <div class="speed-buttons">
+                    <button id="VRBS_PAGE_SPEED_DESKTOP">VRBS PAGE SPEED DESKTOP</button>
+                    <button id="VRBS_PAGE_SPEED_MOBILE">VRBS PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- VRBT -->
+            <div class="service-row">
+                <button id="VRBT" class="main-button">VRBT</button>
+                <div class="speed-buttons">
+                    <button id="VRBT_PAGE_SPEED_DESKTOP">VRBT PAGE SPEED DESKTOP</button>
+                    <button id="VRBT_PAGE_SPEED_MOBILE">VRBT PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- VRBG -->
+            <div class="service-row">
+                <button id="VRBG" class="main-button">VRBG</button>
+                <div class="speed-buttons">
+                    <button id="VRBG_PAGE_SPEED_DESKTOP">VRBG PAGE SPEED DESKTOP</button>
+                    <button id="VRBG_PAGE_SPEED_MOBILE">VRBG PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- Blow -->
+            <div class="service-row">
+                <button id="Blow" class="main-button">Blow</button>
+                <div class="speed-buttons">
+                    <button id="BLOW_PAGE_SPEED_DESKTOP">BLOW PAGE SPEED DESKTOP</button>
+                    <button id="BLOW_PAGE_SPEED_MOBILE">BLOW PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- ARPorn -->
+            <div class="service-row">
+                <button id="ARPorn" class="main-button">ARPorn</button>
+                <div class="speed-buttons">
+                    <button id="ARPORN_PAGE_SPEED_DESKTOP">ARPorn PAGE SPEED DESKTOP</button>
+                    <button id="ARPORN_PAGE_SPEED_MOBILE">ARPorn PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- Dezyred -->
+            <div class="service-row">
+                <button id="Dezyred" class="main-button">Dezyred</button>
+                <div class="speed-buttons">
+                    <button id="DEZYRED_PAGE_SPEED_DESKTOP">DEZYRED PAGE SPEED DESKTOP</button>
+                    <button id="DEZYRED_PAGE_SPEED_MOBILE">DEZYRED PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- Unzip -->
+            <div class="service-row">
+                <button id="Unzip" class="main-button">Unzip</button>
+                <div class="speed-buttons">
+                    <button id="UNZIP_PAGE_SPEED_DESKTOP">UNZIP PAGE SPEED DESKTOP</button>
+                    <button id="UNZIP_PAGE_SPEED_MOBILE">UNZIP PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- VRP Desktop -->
+            <div class="service-row">
+                <button id="VRP_D" class="main-button">VRS Desktop</button>
+                <div class="speed-buttons">
+                    <button id="VRP_PAGE_SPEED_DESKTOP">VRS PAGE SPEED DESKTOP</button>
+                    <button id="VRP_PAGE_SPEED_MOBILE">VRS PAGE SPEED MOBILE</button>
+                </div>
+            </div>
+            
+            <!-- VRP Tablet -->
+            <div class="service-row">
+                <button id="VRP_T" class="main-button">VRS Tablet</button>
+                <div class="speed-buttons">
+                    <!-- Пусто - кнопок нет -->
+                </div>
+            </div>
+            
+            <!-- VRP Mobile -->
+            <div class="service-row">
+                <button id="VRP_M" class="main-button">VRS Mobile</button>
+                <div class="speed-buttons">
+                    <!-- Пусто - кнопок нет -->
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

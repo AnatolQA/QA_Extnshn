@@ -1,0 +1,38 @@
+button.success {
+    background: linear-gradient(90deg, #32CD32, #228B22);
+    /* Green gradient */
+    color: white;
+    font-size: 12px;
+    font-weight: normal;
+    transition: background 0.3s ease;
+    /* Smooth background change on hover */
+}
+
+button.success:hover {
+    background: linear-gradient(90deg, #228B22, #32CD32);
+    /* Reverse gradient on hover */
+}
+
+button#Dezyred {
+    background: linear-gradient(90deg, #ff0000, #ff69b4);
+}
+
+button#Dezyred:hover {
+    background: linear-gradient(90deg, #ff69b4, #ff0000);
+}
+
+button#Dezyred:active {
+    background: linear-gradient(90deg, #d10000, #ff1493);
+}
+
+button#Dezyred.loading {
+    background: linear-gradient(90deg, #d10000, #ff1493);
+}
+
+button#Dezyred.success {
+    background: linear-gradient(90deg, #32CD32, #006400);
+}
+
+button#Dezyred.success:hover {
+    background: linear-gradient(90deg, #006400, #32CD32);
+}

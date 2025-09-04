@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VRBTestKit</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="../settings/config.js"></script>
+    <script src="/vrb/js/header.js"></script>
+</head>
+
+<body>
+    <div class="main">
+        <div class="header">
+            <div class="title">
+                VRP_QA_Kit
+            </div> 
+        </div>
+        <div class="menu">
+            <div class="menubutton vrb"><a href="../vrb/index.html">VRBangers</a></div>
+            <div class="menubutton dez"><a href="../dez/index.html">deZуRed</a></div>
+            <div class="menubutton vrs"><a href="../vrs/index.html">VRSmash</a></div>
+            <div class="menubutton vrp"><a href="../vrp/index.html">VRPorn</a></div>
+        </div>
+        <div class="dashboard">
+            <div class="info">
+                <div class="infotext email" id="email">Email</div>
+                <div class="infotext">
+                    Status: <span class="label status" id="status">null</span>
+                </div>
+                <div class="infotext date">
+                    Token start: <span class="label date" id="tokenStart">null</span> <br>
+                    Token end  : <span class="label date" id="tokenEnd">null</span>
+                </div>
+            </div>
+            <div class="dashbutton">
+                <div class="buttond" id="block">Block</div>
+                <div class="buttond" id="delete">Delete</div>
+                <div class="buttond" id="parseAToken">AToken</div>
+                <div class="buttond" id="parseRToken">RToken</div>
+            </div>
+        </div>
+        <div class="mainbox">
+            <div class="mainpanel">
+                <div class="maintitle">User</div>
+                <div class="mainelem" id="auto">AUTO</div>
+                <div class="mainelem" id="manual">MANUAL</div>
+                <div class="mainelem" id="xsale">BACK CREATE</div>
+            </div>
+            <div class="mainpanel">
+                <div class="maintitle">Payment</div>
+                <div class="mainelem success" id="success">SUCCESS</div>
+                <div class="mainelem decline" id="decline">DECLINE</div>
+            </div>
+            <div class="mainpanel">
+                <div class="maintitle">Transaction</div>
+                <div class="mainelem transbutton" id="initial">INITIAL RECURRING</div>
+                <div class="mainelem transbutton" id="reccuring">RECURRING</div>
+                <div class="mainelem transbutton" id="onetime">ONETIME</div>
+                <div class="mainelem transbutton" id="cancel">CANCEL</div>
+                <div class="mainelem transbutton" id="refund">REFUND</div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/transaction.js"></script>
+</body>
+
+</html>

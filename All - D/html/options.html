@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="Extension Settings">Extension Settings</title>
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1 data-i18n="Extension Settings">Extension Settings</h1>
+      <p data-i18n="Configure your extension preferences">Configure your extension preferences</p>
+    </header>
+
+    <nav class="options-nav">
+      <button class="nav-btn active" data-tab="general" data-i18n="General">General</button>
+      <button class="nav-btn" data-tab="links" data-i18n="Links">Links</button>
+      <button class="nav-btn" data-tab="appearance" data-i18n="Appearance">Appearance</button>
+      <button class="nav-btn" data-tab="data" data-i18n="Data">Data</button>
+    </nav>
+
+    <main class="options-content">
+      <!-- General Settings -->
+      <section class="tab-section active" id="general-tab">
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">📋</span>
+            <h3 data-i18n="Tabs">Tabs</h3>
+          </div>
+          <div class="setting-item">
+            <label><input type="checkbox" id="actionsTab" checked> <span data-i18n="Quick Actions">Quick Actions</span></label>
+          </div>
+          <div class="setting-item">
+            <label><input type="checkbox" id="templatesTab" checked> <span data-i18n="Templates">Templates</span></label>
+          </div>
+          <div class="setting-item">
+            <label><input type="checkbox" id="historyTab" checked> <span data-i18n="History">History</span></label>
+          </div>
+          <div class="setting-item">
+            <label><input type="checkbox" id="jwtTab" checked> <span data-i18n="JWT">JWT</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Links Settings -->
+      <section class="tab-section" id="links-tab">
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">🌐</span>
+            <h3 data-i18n="Projects">Projects</h3>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="Staging URL:">Staging URL:</label>
+            <input type="url" id="stagUrl" placeholder="https://stag.dezyred.com/registration">
+          </div>
+          <div class="setting-item">
+            <label data-i18n="Production URL:">Production URL:</label>
+            <input type="url" id="prodUrl" placeholder="https://dezyred.com/registration">
+          </div>
+        </div>
+        
+        <div class="setting-divider"></div>
+        
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">📧</span>
+            <h3>MailHog</h3>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="Stag MailHog:">Stag MailHog:</label>
+            <input type="url" id="stagMailhog" placeholder="https://stag.dezyred.com/mailhog/">
+          </div>
+          <div class="setting-item">
+            <label data-i18n="Prod MailHog:">Prod MailHog:</label>
+            <input type="url" id="prodMailhog" placeholder="https://receiver.vrbangers.com/#">
+          </div>
+        </div>
+        
+        <div class="setting-divider"></div>
+        
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">✉️</span>
+            <h3 data-i18n="Email">Email</h3>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="Email suffix (2 letters):">Email suffix (2 letters):</label>
+            <input type="text" id="emailSuffix" placeholder="de" maxlength="2">
+            <div class="setting-hint">Used in generated emails: 2025_01_01_12_00_00<strong>XX</strong>@mailto.plus</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appearance Settings -->
+      <section class="tab-section" id="appearance-tab">
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">🎨</span>
+            <h3 data-i18n="Interface">Interface</h3>
+          </div>
+          <div class="setting-item">
+            <label for="language" data-i18n="Language">Language:</label>
+            <select id="language">
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label><input type="checkbox" id="darkTheme"> <span data-i18n="Dark Theme">Dark Theme</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Settings -->
+      <section class="tab-section" id="data-tab">
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">🔄</span>
+            <h3 data-i18n="Synchronization">Synchronization</h3>
+          </div>
+          <div class="setting-item">
+            <label><input type="checkbox" id="syncEnabled" checked> <span data-i18n="Chrome Sync">Chrome Sync</span></label>
+          </div>
+        </div>
+        
+        <div class="setting-divider"></div>
+        
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">📅</span>
+            <h3 data-i18n="History">History</h3>
+          </div>
+          <div class="setting-item">
+            <label data-i18n="Maximum records:">Maximum records:</label>
+            <select id="historyLimit">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <button id="clearHistory" class="danger-btn" data-i18n="Clear History">Clear History</button>
+          </div>
+        </div>
+        
+        <div class="setting-divider"></div>
+        
+        <div class="setting-group">
+          <div class="setting-group-header">
+            <span class="setting-icon">💾</span>
+            <h3 data-i18n="Backup">Backup</h3>
+          </div>
+          <div class="setting-item">
+            <button id="exportData" data-i18n="Export Data">Export Data</button>
+          </div>
+          <div class="setting-item">
+            <button id="importData" data-i18n="Import Data">Import Data</button>
+            <input type="file" id="importFile" accept=".json" style="display: none;">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="options-footer">
+      <button id="resetSettings" class="danger-btn" data-i18n="Reset">Reset</button>
+      <div class="footer-actions">
+        <button id="saveSettings" class="primary-btn" data-i18n="Save">Save</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/settingsManager.js"></script>
+  <script src="scripts/options.js"></script>
+</body>
+</html>

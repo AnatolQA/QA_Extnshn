@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto');
+
+* {
+    font-family: Roboto;
+    color: white;
+    font-size: small;
+}
+
+html,body {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.main {
+    width: 450px;
+    height: 350px;
+    background-color: #313131;
+}
+
+.title {
+    font-weight: 600;
+    font-size: medium;
+    color: #CECECE;
+}
+
+.header {
+    background-color: #313131;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu {
+    background-color: #313131;
+    height: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.menubutton {
+    border: .5px solid black;
+    width: 100%;
+    height: 100%;
+    margin: 1px;
+}
+
+.menubutton a {
+    text-decoration: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vrb {
+    background-color: #E11463;
+    border-color: #E11463;
+}
+
+.dez {
+    background-color: #FF1F2C;
+    border-color: #FF1F2C;
+}
+
+.vrp {
+    background-color: #1A73E8;
+    border-color: #1A73E8;
+}
+
+.vrs {
+    background-color: #DD066D;
+    border-color: #DD066D;
+}
+
+.dashboard {
+    background-color: #313131;
+    height: 120px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.mainbox {
+    background-color: #313131;
+    height: 160px;
+}
+
+.info {
+    background-color: #505050;
+    width: 295px;
+    height: 107px;
+    margin: 7px 0 8px 5px;
+    /*display: flex;*/
+    /*flex-direction: column;*/
+    /*justify-content: space-around;*/
+    /*align-items: center;*/
+}
+
+.infotext {
+    width: 90%;
+    color: #CECECE;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: medium;
+}
+
+.email {
+    cursor: pointer;
+}
+
+.email:active {
+    cursor: default;
+}
+
+.label {
+    font-family: Roboto, sans-serif;
+    font-size: medium;
+    color: #CECECE;
+}
+
+.date {
+    font-size: small;
+}
+
+.dashbutton {
+    background-color: #313131;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin: 7px 14px 8px 0;
+}
+
+.buttond {
+    background-color: #545454;
+    width: 125px;
+    height: 19px;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: .5px solid #545454;
+    transition: all 0.5s;
+}
+
+.buttond:hover, .mainelem:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: white;
+    border: .5px solid white;
+}
+
+.buttond:active, .mainelem:active {
+    background-color: #42ce5000;
+    color: #ffffff;
+    border: .5px solid #ffffff;
+    box-shadow: 5px 5px #ffffff92 inset,
+    -5px -5px #ffffff92 inset;
+}
+
+.mainbox {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 4px 5px 4px;
+}
+
+.mainpanel {
+    background-color: #262626;
+    width: 153px;
+    height: 92%;
+    border: .5px solid black;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.maintitle {
+    color: #CECECE;
+    font-weight: 600;
+}
+
+.mainelem {
+    width: 120px;
+    height: 27px;
+    background-color: #545454;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: .5px solid #545454;
+    transition: all 0.5s;
+}
+
+.success {
+    background-color: #42CE50;
+}
+
+.success:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: #42CE50;
+    border: .5px solid #42CE50;
+}
+
+.success:active {
+    background-color: #42ce5000;
+    color: #42CE50;
+    border: .5px solid #42CE50;
+    box-shadow: 5px 5px #42ce5089 inset,
+    -5px -5px #42ce5089 inset;
+}
+
+.decline {
+    background-color: #FF1212;
+}
+
+.decline:hover {
+    background-color: rgba(255, 255, 255, 0);
+    color: #FF1212;
+    border: .5px solid #FF1212;
+}
+
+.decline:active {
+    background-color: #42ce5000;
+    color: #FF1212;
+    border: .5px solid #FF1212;
+    box-shadow: 5px 5px #ff121292 inset,
+    -5px -5px #ff121292 inset;
+}
+
+.transbutton {
+    height: 25px;
+}
+
+.txt {
+    color: #262626;
+    width: 120px;
+}
+
+.krugpanel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.circle {
+    display: flex;
+    margin: 5px;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background-color: yellow;
+    border-radius: 42px;
+    color: #262626;
+}
+
+.amount {
+    display: flex;
+    margin-left: 10px;
+    justify-content: center;
+    align-items: center;
+    width: 90px;
+    height: 20px;
+    border: 2px solid white;
+}

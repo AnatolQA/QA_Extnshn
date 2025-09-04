@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="Template Editor">Template Editor</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: #f8f9fa;
+      color: #1d1d1f;
+      padding: 32px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e5e7;
+    }
+
+    h1 {
+      margin-bottom: 32px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1d1d1f;
+      letter-spacing: -0.5px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #1d1d1f;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d2d2d7;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #1d1d1f;
+      font-family: inherit;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #007aff;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+    }
+
+    .text-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: #e8e8ed;
+      border-radius: 10px;
+      border: 1px solid #d2d2d7;
+    }
+
+    .text-toolbar button {
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      min-width: 36px;
+      height: 36px;
+      background: #ffffff;
+      border: 2px solid #86868b;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      color: #1d1d1f;
+    }
+
+    .text-toolbar button:hover {
+      background: #007aff;
+      color: white;
+      border-color: #007aff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(0, 122, 255, 0.3);
+    }
+
+    .wysiwyg-editor {
+      min-height: 300px;
+      max-height: 500px;
+      padding: 16px 20px;
+      border: 1px solid #d2d2d7;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-y: auto;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+      resize: vertical;
+    }
+
+    .wysiwyg-editor:focus {
+      border-color: #007aff;
+      box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.15);
+    }
+
+    .wysiwyg-editor[data-placeholder]:empty::before {
+      content: attr(data-placeholder);
+      color: #86868b;
+      font-style: italic;
+    }
+
+    textarea {
+      min-height: 400px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .save-btn {
+      background: #007aff;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 122, 255, 0.3);
+    }
+
+    .save-btn:hover {
+      background: #0056cc;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.4);
+    }
+
+    .cancel-btn {
+      background: #f6f6f6;
+      color: #1d1d1f;
+      border: 1px solid #d2d2d7;
+    }
+
+    .cancel-btn:hover {
+      background: #e8e8ed;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    ::placeholder {
+      color: #86868b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="title" data-i18n="New Template">New Template</h1>
+    
+    <div class="form-group">
+      <label for="templateName" data-i18n="Template name:">Template name:</label>
+      <input type="text" id="templateName" data-i18n-placeholder="Template name" placeholder="Template name" maxlength="30">
+    </div>
+    
+    <div class="form-group">
+      <label for="templateText" data-i18n="Template text:">Template text:</label>
+      <div class="text-toolbar">
+        <button type="button" id="boldBtn" title="Bold"><b>B</b></button>
+        <button type="button" id="italicBtn" title="Italic"><i>I</i></button>
+        <button type="button" id="underlineBtn" title="Underline"><u>U</u></button>
+        <button type="button" id="alignLeftBtn" title="Align Left">⬅️</button>
+        <button type="button" id="alignCenterBtn" title="Align Center">↔️</button>
+      </div>
+      <div id="wysiwygEditor" class="wysiwyg-editor" contenteditable="true" data-placeholder="Template text..."></div>
+      <textarea id="templateText" style="display: none;"></textarea>
+    </div>
+    
+    <div class="buttons">
+      <button id="saveBtn" class="save-btn" data-i18n="Save">Save</button>
+      <button id="cancelBtn" class="cancel-btn" data-i18n="Cancel">Cancel</button>
+    </div>
+  </div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/template-editor.js"></script>
+</body>
+</html>

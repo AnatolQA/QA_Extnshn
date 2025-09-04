@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title data-i18n="Email Generator & Payment Tools">Email Generator & Payment Tools</title>
+  <link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <div class="tabs">
+        <div class="tab active" data-tab="actions" data-i18n="Quick Actions">Quick Actions</div>
+        <div class="tab" data-tab="templates" data-i18n="Templates">Templates</div>
+        <div class="tab" data-tab="jwt" data-i18n="JWT">JWT</div>
+        <div class="tab" data-tab="history" data-i18n="History">History</div>
+      </div>
+      <button class="settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+    </div>
+
+    <!-- Quick Actions Tab -->
+    <div id="actions-tab" class="tab-content">
+      <div class="primary-actions">
+        <button id="generateEmail" class="primary-btn">
+          <span class="btn-icon">📧</span>
+          <span class="btn-text" data-i18n="Create Email">Create Email</span>
+        </button>
+        <button id="fillPaymentForm" class="primary-btn">
+          <span class="btn-icon">💳</span>
+          <span class="btn-text" data-i18n="Fill Payment">Fill Payment</span>
+        </button>
+        <button id="createUserOnProd" class="primary-btn">
+          <span class="btn-icon">🚀</span>
+          <span class="btn-text" data-i18n="Prod User">Prod User</span>
+        </button>
+        <button id="createUserOnStag" class="primary-btn">
+          <span class="btn-icon">🧪</span>
+          <span class="btn-text" data-i18n="Stag User">Stag User</span>
+        </button>
+      </div>
+      
+      <div class="secondary-actions">
+        <button id="rulerBtn" class="secondary-btn">
+          <span class="btn-icon">📏</span>
+          <span class="btn-text" data-i18n="Measurements">Measurements</span>
+        </button>
+        <button id="pixelPerfectBtn" class="secondary-btn">
+          <span class="btn-icon">🎨</span>
+          <span class="btn-text" data-i18n="Pixel Perfect">Pixel Perfect</span>
+        </button>
+        <button id="fakeFillerBtn" class="secondary-btn">
+          <span class="btn-icon">🤖</span>
+          <span class="btn-text" data-i18n="Fake Filler">Fake Filler</span>
+        </button>
+        <button id="colorPickerBtn" class="secondary-btn">
+          <span class="btn-icon">🌈</span>
+          <span class="btn-text" data-i18n="Color Picker">Color Picker</span>
+        </button>
+      </div>
+      
+      <div class="output"></div>
+    </div>
+
+    <!-- Templates Tab -->
+    <div id="templates-tab" class="tab-content hidden">
+      <h2 data-i18n="Template Management">Template Management</h2>
+      
+      <div class="template-selector">
+        <div class="custom-select" id="customSelect">
+          <div class="select-trigger">
+            <span id="selectedText">Bug Report</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="select-options" id="selectOptions"></div>
+        </div>
+        <button id="fillDefect" data-i18n="Insert">Insert</button>
+      </div>
+      
+      <div class="template-manager">
+        <div class="template-list" id="templateList"></div>
+        <button id="addTemplate" class="add-btn" data-i18n="+ New template">+ New template</button>
+      </div>
+      
+
+    </div>
+
+    <!-- History Tab -->
+    <div id="history-tab" class="tab-content hidden">
+      <h2 data-i18n="Email History">Email History</h2>
+      <div id="emailHistoryList"></div>
+    </div>
+
+    <!-- JWT Tab -->
+    <div id="jwt-tab" class="tab-content hidden">
+      <div class="jwt-modes">
+        <button id="jwtDecodeModeBtn" class="mode-btn active" data-i18n="Decode">Decode</button>
+        <button id="jwtEncodeModeBtn" class="mode-btn" data-i18n="Encode">Encode</button>
+      </div>
+
+      <!-- Decode Section -->
+      <div id="jwtDecodeSection" class="jwt-section">
+        <div class="jwt-input-group">
+          <label data-i18n="JWT Token:">JWT Token:</label>
+          <textarea id="jwtTokenInput" placeholder="Paste JWT token here..."></textarea>
+        </div>
+        
+        <div class="jwt-output-group">
+          <div class="jwt-part">
+            <div class="jwt-part-header">
+              <span data-i18n="Header">Header</span>
+              <button id="jwtCopyHeaderBtn" class="copy-btn">📋</button>
+            </div>
+            <pre id="jwtHeaderOutput"></pre>
+          </div>
+          
+          <div class="jwt-part">
+            <div class="jwt-part-header">
+              <span data-i18n="Payload">Payload</span>
+              <button id="jwtCopyPayloadBtn" class="copy-btn">📋</button>
+            </div>
+            <pre id="jwtPayloadOutput"></pre>
+          </div>
+          
+          <div class="jwt-part">
+            <div class="jwt-part-header">
+              <span data-i18n="Signature">Signature</span>
+            </div>
+            <pre id="jwtSignatureOutput"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Encode Section -->
+      <div id="jwtEncodeSection" class="jwt-section hidden">
+        <div class="jwt-input-row">
+          <div class="jwt-input-group">
+            <label data-i18n="Header:">Header:</label>
+            <textarea id="jwtHeaderInput"></textarea>
+          </div>
+          
+          <div class="jwt-input-group">
+            <label data-i18n="Payload:">Payload:</label>
+            <textarea id="jwtPayloadInput"></textarea>
+          </div>
+        </div>
+        
+        <div class="jwt-output-group">
+          <div class="jwt-part">
+            <div class="jwt-part-header">
+              <span data-i18n="JWT Token">JWT Token</span>
+              <button id="jwtCopyTokenBtn" class="copy-btn">📋</button>
+            </div>
+            <textarea id="jwtTokenOutput" readonly></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Template Editor -->
+    <div class="template-editor-modal hidden" id="templateEditor">
+      <div class="editor-content">
+        <h3 data-i18n="Template Editor">Template Editor</h3>
+        <input type="text" id="templateName" data-i18n-placeholder="Template name" placeholder="Template name" maxlength="30">
+        <div class="text-toolbar">
+          <button type="button" id="boldBtn" title="Bold"><b>B</b></button>
+          <button type="button" id="italicBtn" title="Italic"><i>I</i></button>
+          <button type="button" id="underlineBtn" title="Underline"><u>U</u></button>
+          <button type="button" id="alignLeftBtn" title="Align Left">⬅️</button>
+          <button type="button" id="alignCenterBtn" title="Align Center">↔️</button>
+          <button type="button" id="clearStylesBtn" title="Clear Styles">🧹</button>
+        </div>
+        <div id="wysiwygEditor" class="wysiwyg-editor" contenteditable="true" data-placeholder="Template text..."></div>
+        <textarea id="templateText" style="display: none;"></textarea>
+        <div class="editor-buttons">
+          <button id="saveTemplateBtn" data-i18n="Save">Save</button>
+          <button id="cancelTemplateBtn" data-i18n="Cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div class="settings-modal hidden" id="settingsModal">
+      <div class="settings-content">
+        <h3 data-i18n="Settings">Settings</h3>
+        
+        <!-- Settings Tabs -->
+        <div class="settings-tabs">
+          <div class="settings-tab active" data-tab="general" data-i18n="General">General</div>
+          <div class="settings-tab" data-tab="links" data-i18n="Links">Links</div>
+          <div class="settings-tab" data-tab="appearance" data-i18n="Appearance">Appearance</div>
+          <div class="settings-tab" data-tab="data" data-i18n="Data">Data</div>
+        </div>
+        
+        <!-- General Settings -->
+        <div class="settings-tab-content" id="general-settings">
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">📋</span>
+              <h4 data-i18n="Tabs">Tabs</h4>
+            </div>
+            <div class="setting-item">
+              <label><input type="checkbox" id="actionsTab" checked> <span data-i18n="Quick Actions">Quick Actions</span></label>
+            </div>
+            <div class="setting-item">
+              <label><input type="checkbox" id="templatesTab" checked> <span data-i18n="Templates">Templates</span></label>
+            </div>
+            <div class="setting-item">
+              <label><input type="checkbox" id="historyTab" checked> <span data-i18n="History">History</span></label>
+            </div>
+            <div class="setting-item">
+              <label><input type="checkbox" id="jwtTab" checked> <span data-i18n="JWT">JWT</span></label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Links -->
+        <div class="settings-tab-content hidden" id="links-settings">
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">🌐</span>
+              <h4 data-i18n="Projects">Projects</h4>
+            </div>
+            <div class="setting-item">
+              <label data-i18n="Staging URL:">Staging URL:</label>
+              <input type="url" id="stagUrl" placeholder="https://stag.dezyred.com/registration">
+            </div>
+            <div class="setting-item">
+              <label data-i18n="Production URL:">Production URL:</label>
+              <input type="url" id="prodUrl" placeholder="https://dezyred.com/registration">
+            </div>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">📧</span>
+              <h4>MailHog</h4>
+            </div>
+            <div class="setting-item">
+              <label data-i18n="Stag MailHog:">Stag MailHog:</label>
+              <input type="url" id="stagMailhog" placeholder="https://stag.dezyred.com/mailhog/">
+            </div>
+            <div class="setting-item">
+              <label data-i18n="Prod MailHog:">Prod MailHog:</label>
+              <input type="url" id="prodMailhog" placeholder="https://receiver.vrbangers.com/#">
+            </div>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">✉️</span>
+              <h4 data-i18n="Email">Email</h4>
+            </div>
+            <div class="setting-item">
+              <label data-i18n="Email suffix (2 letters):">Email suffix (2 letters):</label>
+              <input type="text" id="emailSuffix" placeholder="de" maxlength="2">
+              <div class="setting-hint">Used in generated emails: 2025_01_01_12_00_00<strong>XX</strong>@mailto.plus</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Appearance -->
+        <div class="settings-tab-content hidden" id="appearance-settings">
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">🎨</span>
+              <h4 data-i18n="Interface">Interface</h4>
+            </div>
+            <div class="setting-item">
+              <label for="language" data-i18n="Language">Language:</label>
+              <select id="language">
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="setting-item">
+              <label><input type="checkbox" id="darkTheme"> <span data-i18n="Dark Theme">Dark Theme</span></label>
+            </div>
+          </div>
+        </div>
+        
+
+        
+        <!-- Data -->
+        <div class="settings-tab-content hidden" id="data-settings">
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">🔄</span>
+              <h4 data-i18n="Synchronization">Synchronization</h4>
+            </div>
+            <div class="setting-item">
+              <label><input type="checkbox" id="syncEnabled" checked> <span data-i18n="Chrome Sync">Chrome Sync</span></label>
+            </div>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">📅</span>
+              <h4 data-i18n="History">History</h4>
+            </div>
+            <div class="setting-item">
+              <button id="clearHistory" class="danger-btn" data-i18n="Clear History">Clear History</button>
+            </div>
+          </div>
+          
+          <div class="setting-divider"></div>
+          
+          <div class="setting-group">
+            <div class="setting-group-header">
+              <span class="setting-icon">💾</span>
+              <h4 data-i18n="Backup">Backup</h4>
+            </div>
+            <div class="setting-item">
+              <button id="exportData" data-i18n="Export Data">Export Data</button>
+            </div>
+            <div class="setting-item">
+              <button id="importData" data-i18n="Import Data">Import Data</button>
+              <input type="file" id="importFile" accept=".json" style="display: none;">
+            </div>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 16px; padding-top: 12px; border-top: 1px solid #e5e5e7; font-size: 10px; color: #86868b;">
+          <span data-i18n="Version">Version</span> <span id="extensionVersion">1.2.0</span>
+        </div>
+        
+        <button id="closeSettings" data-i18n="Close">Close</button>
+      </div>
+    </div>
+    
+    <!-- Template Preview -->
+    <div class="template-preview hidden" id="templatePreview">
+      <div class="preview-content">
+        <h4 id="previewTitle"></h4>
+        <div id="previewText"></div>
+      </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+  </div>
+  <script src="js/core/version.js"></script>
+  <script src="js/core/i18n.js"></script>
+  <script src="js/core/init.js"></script>
+  <script src="js/core/notification.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/security.js"></script>
+  <script src="js/features/ruler.js"></script>
+  <script src="js/features/pixelPerfect.js"></script>
+  <script src="js/features/fakeFiller.js"></script>
+  <script src="js/features/colorPicker.js"></script>
+  <script src="js/features/emailHistory.js"></script>
+  <script src="js/features/emailGenerator.js"></script>
+  <script src="js/features/incognitoManager.js"></script>
+  <script src="js/features/paymentForm.js"></script>
+  <script src="js/features/defectFiller.js"></script>
+  <script src="js/ui/templateManager.js"></script>
+  <script src="js/ui/settingsManager.js"></script>
+  <script src="js/ui/tabManager.js"></script>
+  <script src="js/ui/jwtTool.js"></script>
+  <script src="js/features/smoothScroll.js"></script>
+  <script src="js/ui/popup.js"></script>
+</body>
+</html>

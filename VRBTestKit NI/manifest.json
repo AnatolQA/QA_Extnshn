@@ -1,0 +1,59 @@
+{
+    "manifest_version": 3,
+    "name": "VRP_QA_Kit",
+    "version": "3.0.0",
+    "description": "Use only on Swearl projects. A test suite implemented with sincere love by the project QA team.",
+    "background": {
+        "service_worker": "settings/worker.js"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "js": [
+                "settings/background.js",
+                "settings/config.js"
+            ],
+            "persistent": false
+        }
+    ],
+    "icons": {
+        "128": "VRP_favicon-128x128.png",
+        "48": "VRP_favicon-48x48.png",
+        "32": "VRP_favicon-32x32.png",
+        "16": "VRP_favicon-16x16.png"
+    },
+    "permissions": [
+        "storage",
+        "activeTab",
+        "scripting",
+        "cookies",
+        "clipboardWrite",
+        "clipboardRead",
+        "webNavigation",
+        "tabs"
+    ],
+    "host_permissions": [
+        "*://vrbangers.com/",
+        "*://*.vrbangers.com/",
+        "*://vrconk.com/",
+        "*://vrbgay.com/",
+        "*://blowvr.com/",
+        "*://*.blowvr.com/",
+        "*://dezyred.com/",
+        "*://*.dezyred.com/",
+        "*://www.vrporn.com/",
+        "*://*.vrporn.com/",
+        "*://www.vrsmash.com/",
+        "*://*.vrsmash.com/"
+    ],
+    "action": {
+        "default_icon": {
+          "128": "VRP_favicon-128x128.png",
+          "48": "VRP_favicon-48x48.png",
+          "32": "VRP_favicon-32x32.png",
+          "16": "VRP_favicon-16x16.png"
+        },
+        "default_title": "Payment_QA_Kit",
+        "default_popup": "vrp/index.html"
+    }
+}
